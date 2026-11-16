@@ -95,6 +95,20 @@ run-web: build-web
 	/tmp/bin/${web_binary_name}
 
 
+## run-dev: run the web server with the dev-only sign-in (POST /web/dev/login)
+# Both gates are needed: -tags dev builds the code in, PAGO_DEV_AUTH=1 turns
+# it on. Never use this for anything but local development.
+.PHONY: run-dev
+run-dev:
+	PAGO_DEV_AUTH=1 go run -tags dev ${web_package_path}
+
+
+## run-dev-frontend: run the frontend dev server with the "Dev sign-in" button
+.PHONY: run-dev-frontend
+run-dev-frontend:
+	cd frontend && VITE_DEV_LOGIN=1 npm run dev
+
+
 
 ## run/live-web: run the web server with reloading on file changes
 .PHONY: run/live-web

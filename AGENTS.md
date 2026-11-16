@@ -22,6 +22,10 @@ specs/        feature specs (001-003)
 - `make test` runs lint, then tests with -race
 - `make lint` runs golangci-lint
 - `make build-web` / `make run-web` build / run the web server
+- `make run-dev` + `make run-dev-frontend` run locally in dev mode, with a
+  "Dev sign-in" button that skips Google and passkeys. The server side needs
+  both `-tags dev` and `PAGO_DEV_AUTH=1` (see internal/web/dev_auth.go);
+  release builds do not contain it.
 
 ## Code Style
 

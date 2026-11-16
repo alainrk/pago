@@ -12,6 +12,15 @@ import type { AuthMethods } from "../api/types";
 import { googleErrorMessage, startGoogle } from "../lib/signin";
 
 // Sign-in: Google or a passkey. Sign-up: Google only.
+//
+// The "Dev sign-in" button only shows when VITE_DEV_LOGIN=1 (make
+// run-dev-frontend). It calls the dev-only POST /web/dev/login, which only
+// answers on a server run with make run-dev. It lets you try the app locally,
+// also from a phone on the LAN, where Google and passkeys do not work.
+
+// The account the dev sign-in uses: the user in the local database. A new
+// account is created if no user has this email.
+const DEV_LOGIN_EMAIL = "test@example.com";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -23,7 +32,7 @@ export function LoginPage() {
   const [methods, setMethods] = useState<AuthMethods | null>(null);
   const [passkeyEmail, setPasskeyEmail] = useState("");
   const [askEmail, setAskEmail] = useState(false);
-  const [busy, setBusy] = useState<"" | "passkey" | "google">("");
+  const [busy, setBusy] = useState<"" | "passkey" | "google" | "dev">("");
   const [error, setError] = useState<string | null>(() => googleErrorMessage(params.get("error")));
   const [notice, setNotice] = useState<string | null>(null);
   const passkeyOk = isPasskeySupported();
@@ -86,6 +95,19 @@ export function LoginPage() {
     }
   }
 
+  async function onDevLogin() {
+    setError(null);
+    setNotice(null);
+    setBusy("dev");
+    try {
+      await auth.devLogin(DEV_LOGIN_EMAIL);
+      await finishLogin();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Dev sign-in failed.");
+      setBusy("");
+    }
+  }
+
   return (
     <main className={styles.screen}>
       <div className={styles.stack}>
@@ -135,6 +157,12 @@ export function LoginPage() {
                   Sign in with a passkey
                 </Button>
               </>
+            )}
+
+            {import.meta.env.VITE_DEV_LOGIN === "1" && (
+              <Button size="xl" variant="outline" full loading={busy === "dev"} onClick={onDevLogin} style={{ height: 46, fontSize: 14.5, borderRadius: "var(--r-lg)" }}>
+                Dev sign-in (local only)
+              </Button>
             )}
 
             {error && (

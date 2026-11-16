@@ -48,6 +48,8 @@ export const auth = {
     }),
   passkeyFinishLogin: (assertion: unknown) =>
     request<MessageResponse>("/auth/passkey/finish-login", { method: "POST", body: assertion }),
+  // Dev-only sign-in, see LoginPage. Answers only on a server run with make run-dev.
+  devLogin: (email: string) => request<MeResponse>("/dev/login", { method: "POST", body: { email } }),
 };
 
 // Account

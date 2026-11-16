@@ -34,6 +34,9 @@ func Router(s *Server) http.Handler {
 	mux.HandleFunc(basePath+"/auth/passkey/begin-login", s.rateLimit(s.handlePasskeyBeginLogin))
 	mux.HandleFunc(basePath+"/auth/passkey/finish-login", s.rateLimit(s.handlePasskeyFinishLogin))
 
+	// Dev-only sign-in: only in -tags dev builds with PAGO_DEV_AUTH=1.
+	s.registerDevAuthRoutes(mux)
+
 	// Dashboard routes (protected)
 	mux.HandleFunc(basePath+"/dashboard", s.requireAuth(s.handleDashboard))
 	mux.HandleFunc(basePath+"/api/transactions", s.requireAuth(s.handleAPITransactions))
