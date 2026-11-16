@@ -37,9 +37,8 @@ interface DetailData {
   txs: TransactionDTO[];
 }
 
-// The switcher lists every named expense category. "OtherExpenses" is left
-// out: on the Reports page it is merged into the plain "Other" row.
-const CATEGORY_OPTIONS = EXPENSE_CATEGORIES.filter((c) => c !== "OtherExpenses").map((c) => ({ value: c, label: categoryLabel(c) }));
+// The switcher lists every expense category.
+const CATEGORY_OPTIONS = EXPENSE_CATEGORIES.map((c) => ({ value: c, label: categoryLabel(c) }));
 
 function findEntry(entries: CategoryEntry[] | null, category: string): { amount: number; count: number } {
   const e = (entries ?? []).find((x) => x.category === category);

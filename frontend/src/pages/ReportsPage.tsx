@@ -40,37 +40,17 @@ interface ReportData {
   yearData: YearAnalyticsResponse;
 }
 
-// buildCategoryRows sorts categories by amount, keeps the top 7 and merges
-// the rest (plus the OtherExpenses bucket) into a trailing "Other" row.
+// buildCategoryRows lists every category with spending, biggest first.
+// OtherExpenses is a category like any other.
 function buildCategoryRows(entries: { category: string; amount: number }[]): CategoryRow[] {
-  let otherAmount = 0;
-  const named: { category: string; amount: number }[] = [];
-  for (const e of entries) {
-    if (e.amount <= 0) continue;
-    if (e.category === "OtherExpenses") otherAmount += e.amount;
-    else named.push(e);
-  }
-  named.sort((a, b) => b.amount - a.amount);
-  const top = named.slice(0, 7);
-  for (const rest of named.slice(7)) otherAmount += rest.amount;
-
-  const total = top.reduce((s, e) => s + e.amount, 0) + otherAmount;
-  const rows: CategoryRow[] = top.map((e) => ({
+  const spent = entries.filter((e) => e.amount > 0).sort((a, b) => b.amount - a.amount);
+  const total = spent.reduce((s, e) => s + e.amount, 0);
+  return spent.map((e) => ({
     key: e.category,
     label: categoryLabel(e.category),
     amount: e.amount,
     pct: total > 0 ? Math.round((e.amount / total) * 100) : 0,
   }));
-  if (otherAmount > 0) {
-    rows.push({
-      key: "__other__",
-      label: "Other",
-      amount: otherAmount,
-      pct: total > 0 ? Math.round((otherAmount / total) * 100) : 0,
-      muted: true,
-    });
-  }
-  return rows;
 }
 
 function sumCounts(entries: CategoryEntry[] | null): number {

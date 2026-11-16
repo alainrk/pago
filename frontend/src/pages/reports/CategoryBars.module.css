@@ -61,9 +61,6 @@
   color: var(--text-3);
   transition: color 120ms ease;
 }
-.label.muted {
-  color: var(--muted);
-}
 .amount {
   text-align: right;
   color: var(--text-3);
