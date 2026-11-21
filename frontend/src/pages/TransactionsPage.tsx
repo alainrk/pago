@@ -53,7 +53,7 @@ function groupByDay(items: TransactionDTO[]): DayGroup[] {
     const key = isoDate(toLocalDate(tx.date));
     let group = index.get(key);
     if (!group) {
-      group = { key, label: formatDayLong(tx.date), items: [] };
+      group = { key, label: formatDayLong(tx.date, true), items: [] };
       index.set(key, group);
       groups.push(group);
     }
@@ -431,7 +431,7 @@ export function TransactionsPage() {
                             setMenu({ tx, x: e.clientX, y: e.clientY });
                           }}
                         >
-                          <div className={styles.cellDate}>{formatDayShort(tx.date)}</div>
+                          <div className={styles.cellDate}>{formatDayShort(tx.date, true)}</div>
                           <div className={styles.cellDesc}>
                             {tx.recurringId != null && (
                               <button

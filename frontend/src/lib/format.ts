@@ -76,16 +76,18 @@ export function isoDate(d: Date): string {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
-// formatDayShort renders "04 Sep".
-export function formatDayShort(value: string | Date): string {
+// formatDayShort renders "04 Sep", or "04 Sep 2026" with withYear.
+export function formatDayShort(value: string | Date, withYear = false): string {
   const d = typeof value === "string" ? toLocalDate(value) : value;
-  return `${pad2(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}`;
+  const day = `${pad2(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}`;
+  return withYear ? `${day} ${d.getFullYear()}` : day;
 }
 
-// formatDayLong renders "Thursday 4 Sep".
-export function formatDayLong(value: string | Date): string {
+// formatDayLong renders "Thursday 4 Sep", or "Thursday 4 Sep 2026" with withYear.
+export function formatDayLong(value: string | Date, withYear = false): string {
   const d = typeof value === "string" ? toLocalDate(value) : value;
-  return `${WEEKDAYS_LONG[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+  const day = `${WEEKDAYS_LONG[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+  return withYear ? `${day} ${d.getFullYear()}` : day;
 }
 
 // formatDateFull renders "12 Mar 2026".

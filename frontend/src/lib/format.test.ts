@@ -46,6 +46,8 @@ describe("dates", () => {
   it("formats days", () => {
     expect(formatDayShort("2026-09-04")).toBe("04 Sep");
     expect(formatDayLong("2026-09-04")).toBe("Friday 4 Sep");
+    expect(formatDayShort("2026-09-04", true)).toBe("04 Sep 2026");
+    expect(formatDayLong("2026-09-04", true)).toBe("Friday 4 Sep 2026");
     expect(formatDateFull("2026-03-12T00:00:00Z")).toBe("12 Mar 2026");
     expect(isoDate(toLocalDate("2026-09-04"))).toBe("2026-09-04");
   });
