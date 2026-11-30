@@ -3,16 +3,41 @@ package repository
 import (
 	"crypto/rand"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"errors"
 	"os"
 	"strconv"
+	"strings"
 	"time"
+	"unicode/utf8"
 
+	"pago/internal/db"
 	"pago/internal/model"
 )
 
 var ErrInvalidToken = errors.New("invalid or expired token")
+
+const (
+	// APIKeyPrefix starts every key made in the app, so a key is easy to
+	// spot in a config file or a leak scan.
+	APIKeyPrefix = "pago_"
+	// MaxAPIKeys is how many keys one account can have at a time.
+	MaxAPIKeys = 3
+	// apiKeyNameMax is the longest name a key can have.
+	apiKeyNameMax = 100
+	// apiKeyRandomBytes is the amount of randomness in a key.
+	apiKeyRandomBytes = 32
+	// apiKeyShownChars is how much of the key is kept in clear, to help
+	// people tell their keys apart. It fits the prefix column.
+	apiKeyShownChars = 12
+)
+
+var (
+	ErrAPIKeyNameRequired = errors.New("a name is required")
+	ErrAPIKeyNameTooLong  = errors.New("the name is too long")
+	ErrTooManyAPIKeys     = db.ErrTooManyAPITokens
+)
 
 type Auth struct {
 	Repository
@@ -96,4 +121,45 @@ func (r *Auth) LookupAPIToken(token string) (*model.User, *model.APIToken, error
 // TouchAPIToken updates the last-used timestamp on a token (fire-and-forget OK).
 func (r *Auth) TouchAPIToken(id int64) error {
 	return r.DB.TouchAPITokenLastUsed(id)
+}
+
+// CreateAPIToken makes a new API key for a user and returns the key itself.
+// This is the only time the key exists in clear: only its SHA-256 hash is
+// stored, so the caller must show it to the user right away.
+func (r *Auth) CreateAPIToken(tgID int64, name string) (string, *model.APIToken, error) {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return "", nil, ErrAPIKeyNameRequired
+	}
+	if utf8.RuneCountInString(name) > apiKeyNameMax {
+		return "", nil, ErrAPIKeyNameTooLong
+	}
+
+	buf := make([]byte, apiKeyRandomBytes)
+	if _, err := rand.Read(buf); err != nil {
+		return "", nil, err
+	}
+	key := APIKeyPrefix + base64.RawURLEncoding.EncodeToString(buf)
+	sum := sha256.Sum256([]byte(key))
+
+	tok := &model.APIToken{
+		TgID:      tgID,
+		Name:      name,
+		TokenHash: hex.EncodeToString(sum[:]),
+		Prefix:    key[:apiKeyShownChars],
+	}
+	if err := r.DB.CreateAPIToken(tok, MaxAPIKeys); err != nil {
+		return "", nil, err
+	}
+	return key, tok, nil
+}
+
+// ListAPITokens returns the user's API keys, newest first.
+func (r *Auth) ListAPITokens(tgID int64) ([]model.APIToken, error) {
+	return r.DB.ListAPITokens(tgID)
+}
+
+// DeleteAPIToken revokes one of the user's own API keys.
+func (r *Auth) DeleteAPIToken(id, tgID int64) error {
+	return r.DB.DeleteAPIToken(id, tgID)
 }

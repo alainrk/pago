@@ -62,11 +62,15 @@ func Router(s *Server) http.Handler {
 	mux.HandleFunc(basePath+"/api/ai-consent", s.requireAuth(s.handleAIConsent))
 	mux.HandleFunc(basePath+"/api/transactions/duplicates", s.requireAuth(s.handleAPIDuplicateCheck))
 
-	// WebAuthn/Passkey management (protected)
-	mux.HandleFunc(basePath+"/api/passkey/begin-register", s.requireAuth(s.handlePasskeyBeginRegister))
-	mux.HandleFunc(basePath+"/api/passkey/finish-register", s.requireAuth(s.handlePasskeyFinishRegister))
-	mux.HandleFunc(basePath+"/api/passkey/list", s.requireAuth(s.handlePasskeyList))
-	mux.HandleFunc(basePath+"/api/passkey/delete", s.requireAuth(s.handlePasskeyDelete))
+	// API keys (protected, web app only) and the public API description
+	mux.HandleFunc(basePath+"/api/keys", s.requireAuth(s.sessionOnly(s.handleAPIKeys)))
+	mux.HandleFunc(openAPIPath, s.handleOpenAPI)
+
+	// WebAuthn/Passkey management (protected, web app only)
+	mux.HandleFunc(basePath+"/api/passkey/begin-register", s.requireAuth(s.sessionOnly(s.handlePasskeyBeginRegister)))
+	mux.HandleFunc(basePath+"/api/passkey/finish-register", s.requireAuth(s.sessionOnly(s.handlePasskeyFinishRegister)))
+	mux.HandleFunc(basePath+"/api/passkey/list", s.requireAuth(s.sessionOnly(s.handlePasskeyList)))
+	mux.HandleFunc(basePath+"/api/passkey/delete", s.requireAuth(s.sessionOnly(s.handlePasskeyDelete)))
 
 	// CORS runs first so preflight requests are answered before anything else.
 	return s.corsMiddleware(s.securityHeadersMiddleware(s.loggingMiddleware(mux)))

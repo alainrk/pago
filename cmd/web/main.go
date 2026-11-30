@@ -2,13 +2,13 @@
 //
 //	@title			Pago API
 //	@version		1.0
-//	@description	Personal finance tracking API. All /api/* endpoints require either a session cookie (browser) or an Authorization: Bearer <token> header (machine clients).
+//	@description	Personal finance tracking API. All /api/* endpoints require either a session cookie (browser) or an Authorization: Bearer <key> header (scripts and coding agents). Make an API key in the web app, under Settings, API keys. All keys of one account share a limit of 400 requests per minute; over it the reply is 429 with a Retry-After header. Paths are relative to /web, for example GET /web/api/stats.
 //	@BasePath		/web
 //
 //	@securityDefinitions.apikey	BearerAuth
 //	@in							header
 //	@name						Authorization
-//	@description				Provide the value as: Bearer <token>
+//	@description				Provide the value as: Bearer <key>, with an API key made in Settings
 package main
 
 import (

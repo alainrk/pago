@@ -380,24 +380,22 @@ LLM_MODEL='gpt-4'
 The dashboard endpoints under `/web/api/*` also accept programmatic clients via
 `Authorization: Bearer <token>` in addition to the existing browser session cookie.
 
-### Issuing a token (admin-only, direct DB insert)
+### Making an API key
 
-There is no token-management UI on purpose (as of now); tokens are inserted manually by an
-operator. The plaintext token is shown to the user once and only its SHA-256
-hex digest is stored.
+Sign in to the web app and open Settings, API keys. Give the key a name and
+copy it right away: it is shown once and only its SHA-256 hash is stored. The
+same card shows the API endpoint and the docs link, ready to copy for a script
+or a coding agent. Revoke a key there at any time.
 
-```bash
-# Generate locally:
-TOKEN="pago_$(openssl rand -base64 24 | tr -d '=+/' | head -c 32)"
-HASH=$(printf %s "$TOKEN" | shasum -a 256 | awk '{print $1}')
-echo "token=$TOKEN"
-
-# Then in psql, replace <tg_id> with the target account id (users.tg_id):
-# INSERT INTO api_tokens (tg_id, name, token_hash, prefix)
-#   VALUES (<tg_id>, 'my-cli', '<HASH>', substring('<TOKEN>' from 1 for 8));
-```
-
-Optional `expires_at` is supported; leave NULL for non-expiring tokens.
+- Up to 3 keys per account. Keys start with `pago_`.
+- A key can use the data endpoints (transactions, budget, recurring, stats).
+  It cannot manage API keys or passkeys, or give the quick entry consent:
+  those need a signed-in browser and answer 403 to a key.
+- All keys of one account share a limit of 400 requests per minute (400 at
+  once, refilled at one every 150 ms). Over it the reply is 429 with a
+  `Retry-After` header.
+- Wrong keys are limited per visitor: after 10 wrong tries the reply is 429
+  for a while.
 
 ### Calling the API
 
@@ -409,7 +407,9 @@ curl -H "Authorization: Bearer $TOKEN" \
 ### OpenAPI spec
 
 The spec lives at `api/swagger.{yaml,json}` and is generated from `swaggo/swag`
-annotations on the handlers.
+annotations on the handlers. The server serves it, with no sign-in, at
+`/web/api/openapi.json`. The JSON file is built into the binary, so run
+`make openapi` and commit the result when the API changes.
 
 ```bash
 make openapi        # regenerate the spec

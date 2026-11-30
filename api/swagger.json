@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "Personal finance tracking API. All /api/* endpoints require either a session cookie (browser) or an Authorization: Bearer \u003ctoken\u003e header (machine clients).",
+        "description": "Personal finance tracking API. All /api/* endpoints require either a session cookie (browser) or an Authorization: Bearer \u003ckey\u003e header (scripts and coding agents). Make an API key in the web app, under Settings, API keys. All keys of one account share a limit of 400 requests per minute; over it the reply is 429 with a Retry-After header. Paths are relative to /web, for example GET /web/api/stats.",
         "title": "Pago API",
         "contact": {},
         "version": "1.0"
@@ -35,19 +35,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.MonthlyAnalyticsResponse"
+                            "$ref": "#/definitions/internal_web.MonthlyAnalyticsResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -79,19 +79,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.TrendResponse"
+                            "$ref": "#/definitions/internal_web.TrendResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -123,19 +123,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.YearAnalyticsResponse"
+                            "$ref": "#/definitions/internal_web.YearAnalyticsResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -174,19 +174,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.YearCategoriesResponse"
+                            "$ref": "#/definitions/internal_web.YearCategoriesResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -232,7 +232,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     },
                     {
@@ -241,7 +241,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     }
                 ],
@@ -249,25 +249,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetResponse"
+                            "$ref": "#/definitions/internal_web.BudgetResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -311,7 +311,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     },
                     {
@@ -320,7 +320,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     }
                 ],
@@ -328,25 +328,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetResponse"
+                            "$ref": "#/definitions/internal_web.BudgetResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -390,7 +390,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     },
                     {
@@ -399,7 +399,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     }
                 ],
@@ -407,25 +407,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetResponse"
+                            "$ref": "#/definitions/internal_web.BudgetResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -469,7 +469,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     },
                     {
@@ -478,7 +478,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetUpsertRequest"
+                            "$ref": "#/definitions/internal_web.BudgetUpsertRequest"
                         }
                     }
                 ],
@@ -486,25 +486,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.BudgetResponse"
+                            "$ref": "#/definitions/internal_web.BudgetResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -537,19 +537,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.CategoriesResponse"
+                            "$ref": "#/definitions/internal_web.CategoriesResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -573,13 +573,13 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.MeResponse"
+                            "$ref": "#/definitions/internal_web.MeResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -604,19 +604,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.RecurringListResponse"
+                            "$ref": "#/definitions/internal_web.RecurringListResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -647,7 +647,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.CreateRecurringRequest"
+                            "$ref": "#/definitions/internal_web.CreateRecurringRequest"
                         }
                     }
                 ],
@@ -655,37 +655,37 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.RecurringDTO"
+                            "$ref": "#/definitions/internal_web.RecurringDTO"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -716,7 +716,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.DeleteRecurringRequest"
+                            "$ref": "#/definitions/internal_web.DeleteRecurringRequest"
                         }
                     }
                 ],
@@ -724,31 +724,31 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.MessageResponse"
+                            "$ref": "#/definitions/internal_web.MessageResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -779,7 +779,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.EditRecurringRequest"
+                            "$ref": "#/definitions/internal_web.EditRecurringRequest"
                         }
                     }
                 ],
@@ -787,31 +787,31 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.RecurringDTO"
+                            "$ref": "#/definitions/internal_web.RecurringDTO"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -843,19 +843,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.StatsResponse"
+                            "$ref": "#/definitions/internal_web.StatsResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -887,19 +887,19 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.TransactionsResponse"
+                            "$ref": "#/definitions/internal_web.TransactionsResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -930,7 +930,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.CloneTransactionRequest"
+                            "$ref": "#/definitions/internal_web.CloneTransactionRequest"
                         }
                     }
                 ],
@@ -938,37 +938,37 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.TransactionDTO"
+                            "$ref": "#/definitions/internal_web.TransactionDTO"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -999,7 +999,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.CreateTransactionRequest"
+                            "$ref": "#/definitions/internal_web.CreateTransactionRequest"
                         }
                     }
                 ],
@@ -1007,25 +1007,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.CreateTransactionResponse"
+                            "$ref": "#/definitions/internal_web.CreateTransactionResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1055,7 +1055,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.DeleteTransactionRequest"
+                            "$ref": "#/definitions/internal_web.DeleteTransactionRequest"
                         }
                     }
                 ],
@@ -1063,25 +1063,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.MessageResponse"
+                            "$ref": "#/definitions/internal_web.MessageResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1112,7 +1112,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.DuplicateCheckRequest"
+                            "$ref": "#/definitions/internal_web.DuplicateCheckRequest"
                         }
                     }
                 ],
@@ -1120,25 +1120,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.DuplicateCheckResponse"
+                            "$ref": "#/definitions/internal_web.DuplicateCheckResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1169,7 +1169,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.EditTransactionRequest"
+                            "$ref": "#/definitions/internal_web.EditTransactionRequest"
                         }
                     }
                 ],
@@ -1177,37 +1177,37 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.TransactionDTO"
+                            "$ref": "#/definitions/internal_web.TransactionDTO"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1282,19 +1282,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1325,7 +1325,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.ParseTransactionRequest"
+                            "$ref": "#/definitions/internal_web.ParseTransactionRequest"
                         }
                     }
                 ],
@@ -1333,31 +1333,31 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.ParseTransactionResponse"
+                            "$ref": "#/definitions/internal_web.ParseTransactionResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "429": {
                         "description": "Too Many Requests",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "503": {
                         "description": "Service Unavailable",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1388,7 +1388,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/web.SearchTransactionsRequest"
+                            "$ref": "#/definitions/internal_web.SearchTransactionsRequest"
                         }
                     }
                 ],
@@ -1396,25 +1396,25 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.SearchTransactionsResponse"
+                            "$ref": "#/definitions/internal_web.SearchTransactionsResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/web.ErrorResponse"
+                            "$ref": "#/definitions/internal_web.ErrorResponse"
                         }
                     }
                 }
@@ -1433,7 +1433,7 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/web.MessageResponse"
+                            "$ref": "#/definitions/internal_web.MessageResponse"
                         }
                     }
                 }
@@ -1441,7 +1441,7 @@
         }
     },
     "definitions": {
-        "web.BudgetResponse": {
+        "internal_web.BudgetResponse": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1464,7 +1464,7 @@
                 }
             }
         },
-        "web.BudgetUpsertRequest": {
+        "internal_web.BudgetUpsertRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1472,7 +1472,7 @@
                 }
             }
         },
-        "web.CategoriesResponse": {
+        "internal_web.CategoriesResponse": {
             "type": "object",
             "properties": {
                 "categories": {
@@ -1483,24 +1483,24 @@
                 }
             }
         },
-        "web.CategoryBreakdown": {
+        "internal_web.CategoryBreakdown": {
             "type": "object",
             "properties": {
                 "Expense": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.CategoryEntry"
+                        "$ref": "#/definitions/internal_web.CategoryEntry"
                     }
                 },
                 "Income": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.CategoryEntry"
+                        "$ref": "#/definitions/internal_web.CategoryEntry"
                     }
                 }
             }
         },
-        "web.CategoryEntry": {
+        "internal_web.CategoryEntry": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1517,7 +1517,7 @@
                 }
             }
         },
-        "web.CategoryYearEntry": {
+        "internal_web.CategoryYearEntry": {
             "type": "object",
             "properties": {
                 "byMonth": {
@@ -1537,7 +1537,7 @@
                 }
             }
         },
-        "web.CloneTransactionRequest": {
+        "internal_web.CloneTransactionRequest": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1546,7 +1546,7 @@
                 }
             }
         },
-        "web.CreateRecurringRequest": {
+        "internal_web.CreateRecurringRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1575,7 +1575,7 @@
                 }
             }
         },
-        "web.CreateTransactionRequest": {
+        "internal_web.CreateTransactionRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1605,18 +1605,18 @@
                 }
             }
         },
-        "web.CreateTransactionResponse": {
+        "internal_web.CreateTransactionResponse": {
             "type": "object",
             "properties": {
                 "message": {
                     "type": "string"
                 },
                 "recurring": {
-                    "$ref": "#/definitions/web.RecurringDTO"
+                    "$ref": "#/definitions/internal_web.RecurringDTO"
                 }
             }
         },
-        "web.DeleteRecurringRequest": {
+        "internal_web.DeleteRecurringRequest": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1625,7 +1625,7 @@
                 }
             }
         },
-        "web.DeleteTransactionRequest": {
+        "internal_web.DeleteTransactionRequest": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1633,7 +1633,7 @@
                 }
             }
         },
-        "web.DuplicateCheckRequest": {
+        "internal_web.DuplicateCheckRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1650,18 +1650,18 @@
                 }
             }
         },
-        "web.DuplicateCheckResponse": {
+        "internal_web.DuplicateCheckResponse": {
             "type": "object",
             "properties": {
                 "duplicates": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.TransactionDTO"
+                        "$ref": "#/definitions/internal_web.TransactionDTO"
                     }
                 }
             }
         },
-        "web.EditRecurringRequest": {
+        "internal_web.EditRecurringRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1690,7 +1690,7 @@
                 }
             }
         },
-        "web.EditTransactionRequest": {
+        "internal_web.EditTransactionRequest": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1715,7 +1715,7 @@
                 }
             }
         },
-        "web.ErrorResponse": {
+        "internal_web.ErrorResponse": {
             "type": "object",
             "properties": {
                 "error": {
@@ -1723,7 +1723,7 @@
                 }
             }
         },
-        "web.MeResponse": {
+        "internal_web.MeResponse": {
             "type": "object",
             "properties": {
                 "currency": {
@@ -1731,6 +1731,10 @@
                 },
                 "email": {
                     "type": "string"
+                },
+                "googleConnected": {
+                    "description": "GoogleConnected tells whether the account has a Google sign-in.",
+                    "type": "boolean"
                 },
                 "hasEmail": {
                     "description": "HasEmail tells the client whether passkey registration is possible.",
@@ -1743,12 +1747,20 @@
                 "name": {
                     "type": "string"
                 },
+                "quickEntry": {
+                    "description": "QuickEntry is the quick entry (DeepSeek) choice: \"accepted\",\n\"declined\", or \"\" when the app must ask before the first use.",
+                    "type": "string"
+                },
+                "quickEntryPolicyVersion": {
+                    "description": "QuickEntryPolicyVersion is the privacy policy version the choice is for.",
+                    "type": "string"
+                },
                 "username": {
                     "type": "string"
                 }
             }
         },
-        "web.MessageResponse": {
+        "internal_web.MessageResponse": {
             "type": "object",
             "properties": {
                 "message": {
@@ -1756,7 +1768,7 @@
                 }
             }
         },
-        "web.MonthPoint": {
+        "internal_web.MonthPoint": {
             "type": "object",
             "properties": {
                 "balance": {
@@ -1773,14 +1785,14 @@
                 }
             }
         },
-        "web.MonthlyAnalyticsResponse": {
+        "internal_web.MonthlyAnalyticsResponse": {
             "type": "object",
             "properties": {
                 "balance": {
                     "type": "number"
                 },
                 "byCategory": {
-                    "$ref": "#/definitions/web.CategoryBreakdown"
+                    "$ref": "#/definitions/internal_web.CategoryBreakdown"
                 },
                 "month": {
                     "type": "string"
@@ -1793,7 +1805,7 @@
                 }
             }
         },
-        "web.ParseTransactionRequest": {
+        "internal_web.ParseTransactionRequest": {
             "type": "object",
             "properties": {
                 "text": {
@@ -1802,7 +1814,7 @@
                 }
             }
         },
-        "web.ParseTransactionResponse": {
+        "internal_web.ParseTransactionResponse": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1824,7 +1836,7 @@
                 "duplicates": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.TransactionDTO"
+                        "$ref": "#/definitions/internal_web.TransactionDTO"
                     }
                 },
                 "type": {
@@ -1833,7 +1845,7 @@
                 }
             }
         },
-        "web.RecurringDTO": {
+        "internal_web.RecurringDTO": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1870,7 +1882,7 @@
                 }
             }
         },
-        "web.RecurringListResponse": {
+        "internal_web.RecurringListResponse": {
             "type": "object",
             "properties": {
                 "count": {
@@ -1879,7 +1891,7 @@
                 "recurring": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.RecurringDTO"
+                        "$ref": "#/definitions/internal_web.RecurringDTO"
                     }
                 },
                 "totalExpense": {
@@ -1890,7 +1902,7 @@
                 }
             }
         },
-        "web.SearchTransactionsRequest": {
+        "internal_web.SearchTransactionsRequest": {
             "type": "object",
             "properties": {
                 "amountMax": {
@@ -1931,7 +1943,7 @@
                 }
             }
         },
-        "web.SearchTransactionsResponse": {
+        "internal_web.SearchTransactionsResponse": {
             "type": "object",
             "properties": {
                 "limit": {
@@ -1946,12 +1958,12 @@
                 "transactions": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.TransactionDTO"
+                        "$ref": "#/definitions/internal_web.TransactionDTO"
                     }
                 }
             }
         },
-        "web.StatsResponse": {
+        "internal_web.StatsResponse": {
             "type": "object",
             "properties": {
                 "balance": {
@@ -1968,7 +1980,7 @@
                 }
             }
         },
-        "web.TransactionDTO": {
+        "internal_web.TransactionDTO": {
             "type": "object",
             "properties": {
                 "amount": {
@@ -1995,7 +2007,7 @@
                 }
             }
         },
-        "web.TransactionsResponse": {
+        "internal_web.TransactionsResponse": {
             "type": "object",
             "properties": {
                 "count": {
@@ -2004,12 +2016,12 @@
                 "transactions": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.TransactionDTO"
+                        "$ref": "#/definitions/internal_web.TransactionDTO"
                     }
                 }
             }
         },
-        "web.TrendResponse": {
+        "internal_web.TrendResponse": {
             "type": "object",
             "properties": {
                 "from": {
@@ -2018,7 +2030,7 @@
                 "points": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.MonthPoint"
+                        "$ref": "#/definitions/internal_web.MonthPoint"
                     }
                 },
                 "to": {
@@ -2026,19 +2038,19 @@
                 }
             }
         },
-        "web.YearAnalyticsResponse": {
+        "internal_web.YearAnalyticsResponse": {
             "type": "object",
             "properties": {
                 "balance": {
                     "type": "number"
                 },
                 "byCategory": {
-                    "$ref": "#/definitions/web.CategoryBreakdown"
+                    "$ref": "#/definitions/internal_web.CategoryBreakdown"
                 },
                 "byMonth": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.YearMonthEntry"
+                        "$ref": "#/definitions/internal_web.YearMonthEntry"
                     }
                 },
                 "totalExpenses": {
@@ -2052,13 +2064,13 @@
                 }
             }
         },
-        "web.YearCategoriesResponse": {
+        "internal_web.YearCategoriesResponse": {
             "type": "object",
             "properties": {
                 "categories": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/web.CategoryYearEntry"
+                        "$ref": "#/definitions/internal_web.CategoryYearEntry"
                     }
                 },
                 "type": {
@@ -2069,7 +2081,7 @@
                 }
             }
         },
-        "web.YearMonthEntry": {
+        "internal_web.YearMonthEntry": {
             "type": "object",
             "properties": {
                 "balance": {
@@ -2089,7 +2101,7 @@
     },
     "securityDefinitions": {
         "BearerAuth": {
-            "description": "Provide the value as: Bearer \u003ctoken\u003e",
+            "description": "Provide the value as: Bearer \u003ckey\u003e, with an API key made in Settings",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"

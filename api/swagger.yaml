@@ -1,6 +1,6 @@
 basePath: /web
 definitions:
-  web.BudgetResponse:
+  internal_web.BudgetResponse:
     properties:
       amount:
         type: number
@@ -15,30 +15,30 @@ definitions:
       spent:
         type: number
     type: object
-  web.BudgetUpsertRequest:
+  internal_web.BudgetUpsertRequest:
     properties:
       amount:
         type: number
     type: object
-  web.CategoriesResponse:
+  internal_web.CategoriesResponse:
     properties:
       categories:
         items:
           type: string
         type: array
     type: object
-  web.CategoryBreakdown:
+  internal_web.CategoryBreakdown:
     properties:
       Expense:
         items:
-          $ref: '#/definitions/web.CategoryEntry'
+          $ref: '#/definitions/internal_web.CategoryEntry'
         type: array
       Income:
         items:
-          $ref: '#/definitions/web.CategoryEntry'
+          $ref: '#/definitions/internal_web.CategoryEntry'
         type: array
     type: object
-  web.CategoryEntry:
+  internal_web.CategoryEntry:
     properties:
       amount:
         type: number
@@ -49,7 +49,7 @@ definitions:
       pct:
         type: number
     type: object
-  web.CategoryYearEntry:
+  internal_web.CategoryYearEntry:
     properties:
       byMonth:
         items:
@@ -62,13 +62,13 @@ definitions:
       total:
         type: number
     type: object
-  web.CloneTransactionRequest:
+  internal_web.CloneTransactionRequest:
     properties:
       id:
         example: 42
         type: integer
     type: object
-  web.CreateRecurringRequest:
+  internal_web.CreateRecurringRequest:
     properties:
       amount:
         example: 900
@@ -89,7 +89,7 @@ definitions:
         example: Expense
         type: string
     type: object
-  web.CreateTransactionRequest:
+  internal_web.CreateTransactionRequest:
     properties:
       amount:
         example: 12.5
@@ -112,25 +112,25 @@ definitions:
         example: Expense
         type: string
     type: object
-  web.CreateTransactionResponse:
+  internal_web.CreateTransactionResponse:
     properties:
       message:
         type: string
       recurring:
-        $ref: '#/definitions/web.RecurringDTO'
+        $ref: '#/definitions/internal_web.RecurringDTO'
     type: object
-  web.DeleteRecurringRequest:
+  internal_web.DeleteRecurringRequest:
     properties:
       id:
         example: 1
         type: integer
     type: object
-  web.DeleteTransactionRequest:
+  internal_web.DeleteTransactionRequest:
     properties:
       id:
         type: integer
     type: object
-  web.DuplicateCheckRequest:
+  internal_web.DuplicateCheckRequest:
     properties:
       amount:
         example: 12.5
@@ -142,14 +142,14 @@ definitions:
         example: Irish pub with Laura
         type: string
     type: object
-  web.DuplicateCheckResponse:
+  internal_web.DuplicateCheckResponse:
     properties:
       duplicates:
         items:
-          $ref: '#/definitions/web.TransactionDTO'
+          $ref: '#/definitions/internal_web.TransactionDTO'
         type: array
     type: object
-  web.EditRecurringRequest:
+  internal_web.EditRecurringRequest:
     properties:
       amount:
         example: 950
@@ -170,7 +170,7 @@ definitions:
         example: Expense
         type: string
     type: object
-  web.EditTransactionRequest:
+  internal_web.EditTransactionRequest:
     properties:
       amount:
         example: 19.9
@@ -188,17 +188,20 @@ definitions:
         example: 42
         type: integer
     type: object
-  web.ErrorResponse:
+  internal_web.ErrorResponse:
     properties:
       error:
         type: string
     type: object
-  web.MeResponse:
+  internal_web.MeResponse:
     properties:
       currency:
         type: string
       email:
         type: string
+      googleConnected:
+        description: GoogleConnected tells whether the account has a Google sign-in.
+        type: boolean
       hasEmail:
         description: HasEmail tells the client whether passkey registration is possible.
         type: boolean
@@ -207,15 +210,24 @@ definitions:
         type: string
       name:
         type: string
+      quickEntry:
+        description: |-
+          QuickEntry is the quick entry (DeepSeek) choice: "accepted",
+          "declined", or "" when the app must ask before the first use.
+        type: string
+      quickEntryPolicyVersion:
+        description: QuickEntryPolicyVersion is the privacy policy version the choice
+          is for.
+        type: string
       username:
         type: string
     type: object
-  web.MessageResponse:
+  internal_web.MessageResponse:
     properties:
       message:
         type: string
     type: object
-  web.MonthPoint:
+  internal_web.MonthPoint:
     properties:
       balance:
         type: number
@@ -226,12 +238,12 @@ definitions:
       month:
         type: string
     type: object
-  web.MonthlyAnalyticsResponse:
+  internal_web.MonthlyAnalyticsResponse:
     properties:
       balance:
         type: number
       byCategory:
-        $ref: '#/definitions/web.CategoryBreakdown'
+        $ref: '#/definitions/internal_web.CategoryBreakdown'
       month:
         type: string
       totalExpenses:
@@ -239,13 +251,13 @@ definitions:
       totalIncome:
         type: number
     type: object
-  web.ParseTransactionRequest:
+  internal_web.ParseTransactionRequest:
     properties:
       text:
         example: irish pub with laura 12.50 yesterday
         type: string
     type: object
-  web.ParseTransactionResponse:
+  internal_web.ParseTransactionResponse:
     properties:
       amount:
         example: 12.5
@@ -261,13 +273,13 @@ definitions:
         type: string
       duplicates:
         items:
-          $ref: '#/definitions/web.TransactionDTO'
+          $ref: '#/definitions/internal_web.TransactionDTO'
         type: array
       type:
         example: Expense
         type: string
     type: object
-  web.RecurringDTO:
+  internal_web.RecurringDTO:
     properties:
       amount:
         example: 900
@@ -295,20 +307,20 @@ definitions:
         example: Expense
         type: string
     type: object
-  web.RecurringListResponse:
+  internal_web.RecurringListResponse:
     properties:
       count:
         type: integer
       recurring:
         items:
-          $ref: '#/definitions/web.RecurringDTO'
+          $ref: '#/definitions/internal_web.RecurringDTO'
         type: array
       totalExpense:
         type: number
       totalIncome:
         type: number
     type: object
-  web.SearchTransactionsRequest:
+  internal_web.SearchTransactionsRequest:
     properties:
       amountMax:
         example: 100
@@ -338,7 +350,7 @@ definitions:
         example: Expense
         type: string
     type: object
-  web.SearchTransactionsResponse:
+  internal_web.SearchTransactionsResponse:
     properties:
       limit:
         type: integer
@@ -348,10 +360,10 @@ definitions:
         type: integer
       transactions:
         items:
-          $ref: '#/definitions/web.TransactionDTO'
+          $ref: '#/definitions/internal_web.TransactionDTO'
         type: array
     type: object
-  web.StatsResponse:
+  internal_web.StatsResponse:
     properties:
       balance:
         type: number
@@ -362,7 +374,7 @@ definitions:
       totalTransactions:
         type: integer
     type: object
-  web.TransactionDTO:
+  internal_web.TransactionDTO:
     properties:
       amount:
         type: number
@@ -380,35 +392,35 @@ definitions:
       type:
         type: string
     type: object
-  web.TransactionsResponse:
+  internal_web.TransactionsResponse:
     properties:
       count:
         type: integer
       transactions:
         items:
-          $ref: '#/definitions/web.TransactionDTO'
+          $ref: '#/definitions/internal_web.TransactionDTO'
         type: array
     type: object
-  web.TrendResponse:
+  internal_web.TrendResponse:
     properties:
       from:
         type: string
       points:
         items:
-          $ref: '#/definitions/web.MonthPoint'
+          $ref: '#/definitions/internal_web.MonthPoint'
         type: array
       to:
         type: string
     type: object
-  web.YearAnalyticsResponse:
+  internal_web.YearAnalyticsResponse:
     properties:
       balance:
         type: number
       byCategory:
-        $ref: '#/definitions/web.CategoryBreakdown'
+        $ref: '#/definitions/internal_web.CategoryBreakdown'
       byMonth:
         items:
-          $ref: '#/definitions/web.YearMonthEntry'
+          $ref: '#/definitions/internal_web.YearMonthEntry'
         type: array
       totalExpenses:
         type: number
@@ -417,18 +429,18 @@ definitions:
       year:
         type: integer
     type: object
-  web.YearCategoriesResponse:
+  internal_web.YearCategoriesResponse:
     properties:
       categories:
         items:
-          $ref: '#/definitions/web.CategoryYearEntry'
+          $ref: '#/definitions/internal_web.CategoryYearEntry'
         type: array
       type:
         type: string
       year:
         type: integer
     type: object
-  web.YearMonthEntry:
+  internal_web.YearMonthEntry:
     properties:
       balance:
         type: number
@@ -442,8 +454,11 @@ definitions:
 info:
   contact: {}
   description: 'Personal finance tracking API. All /api/* endpoints require either
-    a session cookie (browser) or an Authorization: Bearer <token> header (machine
-    clients).'
+    a session cookie (browser) or an Authorization: Bearer <key> header (scripts and
+    coding agents). Make an API key in the web app, under Settings, API keys. All
+    keys of one account share a limit of 400 requests per minute; over it the reply
+    is 429 with a Retry-After header. Paths are relative to /web, for example GET
+    /web/api/stats.'
   title: Pago API
   version: "1.0"
 paths:
@@ -462,15 +477,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.MonthlyAnalyticsResponse'
+            $ref: '#/definitions/internal_web.MonthlyAnalyticsResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Monthly category breakdown
@@ -489,15 +504,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.TrendResponse'
+            $ref: '#/definitions/internal_web.TrendResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Monthly trend over the trailing N months
@@ -516,15 +531,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.YearAnalyticsResponse'
+            $ref: '#/definitions/internal_web.YearAnalyticsResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Annual breakdown by month and category
@@ -549,15 +564,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.YearCategoriesResponse'
+            $ref: '#/definitions/internal_web.YearCategoriesResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Annual per-category totals by month
@@ -574,13 +589,13 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       - description: Budget amount
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       produces:
       - application/json
       - application/json
@@ -590,19 +605,19 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.BudgetResponse'
+            $ref: '#/definitions/internal_web.BudgetResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       - BearerAuth: []
@@ -624,13 +639,13 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       - description: Budget amount
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       produces:
       - application/json
       - application/json
@@ -640,19 +655,19 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.BudgetResponse'
+            $ref: '#/definitions/internal_web.BudgetResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       - BearerAuth: []
@@ -674,13 +689,13 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       - description: Budget amount
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       produces:
       - application/json
       - application/json
@@ -690,19 +705,19 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.BudgetResponse'
+            $ref: '#/definitions/internal_web.BudgetResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       - BearerAuth: []
@@ -724,13 +739,13 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       - description: Budget amount
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.BudgetUpsertRequest'
+          $ref: '#/definitions/internal_web.BudgetUpsertRequest'
       produces:
       - application/json
       - application/json
@@ -740,19 +755,19 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.BudgetResponse'
+            $ref: '#/definitions/internal_web.BudgetResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       - BearerAuth: []
@@ -778,15 +793,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.CategoriesResponse'
+            $ref: '#/definitions/internal_web.CategoriesResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: List categories
@@ -800,11 +815,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.MeResponse'
+            $ref: '#/definitions/internal_web.MeResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Current user
@@ -820,15 +835,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.RecurringListResponse'
+            $ref: '#/definitions/internal_web.RecurringListResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: List recurring transactions
@@ -848,34 +863,34 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.CreateRecurringRequest'
+          $ref: '#/definitions/internal_web.CreateRecurringRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.RecurringDTO'
+            $ref: '#/definitions/internal_web.RecurringDTO'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "409":
           description: Conflict
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Create recurring transaction
@@ -893,30 +908,30 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.DeleteRecurringRequest'
+          $ref: '#/definitions/internal_web.DeleteRecurringRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.MessageResponse'
+            $ref: '#/definitions/internal_web.MessageResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Delete recurring transaction
@@ -934,30 +949,30 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.EditRecurringRequest'
+          $ref: '#/definitions/internal_web.EditRecurringRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.RecurringDTO'
+            $ref: '#/definitions/internal_web.RecurringDTO'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Edit recurring transaction
@@ -976,15 +991,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.StatsResponse'
+            $ref: '#/definitions/internal_web.StatsResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Monthly stats
@@ -1003,15 +1018,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.TransactionsResponse'
+            $ref: '#/definitions/internal_web.TransactionsResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: List transactions for a month
@@ -1029,34 +1044,34 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.CloneTransactionRequest'
+          $ref: '#/definitions/internal_web.CloneTransactionRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.TransactionDTO'
+            $ref: '#/definitions/internal_web.TransactionDTO'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Clone transaction
@@ -1074,26 +1089,26 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.CreateTransactionRequest'
+          $ref: '#/definitions/internal_web.CreateTransactionRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.CreateTransactionResponse'
+            $ref: '#/definitions/internal_web.CreateTransactionResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Create transaction
@@ -1109,26 +1124,26 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.DeleteTransactionRequest'
+          $ref: '#/definitions/internal_web.DeleteTransactionRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.MessageResponse'
+            $ref: '#/definitions/internal_web.MessageResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Delete transaction
@@ -1146,26 +1161,26 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.DuplicateCheckRequest'
+          $ref: '#/definitions/internal_web.DuplicateCheckRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.DuplicateCheckResponse'
+            $ref: '#/definitions/internal_web.DuplicateCheckResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Find possible duplicates
@@ -1184,34 +1199,34 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.EditTransactionRequest'
+          $ref: '#/definitions/internal_web.EditTransactionRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.TransactionDTO'
+            $ref: '#/definitions/internal_web.TransactionDTO'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Edit transaction (partial)
@@ -1260,15 +1275,15 @@ paths:
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Export transactions as CSV
@@ -1287,30 +1302,30 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.ParseTransactionRequest'
+          $ref: '#/definitions/internal_web.ParseTransactionRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.ParseTransactionResponse'
+            $ref: '#/definitions/internal_web.ParseTransactionResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "429":
           description: Too Many Requests
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "503":
           description: Service Unavailable
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Parse free text into a transaction (AI)
@@ -1328,26 +1343,26 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/web.SearchTransactionsRequest'
+          $ref: '#/definitions/internal_web.SearchTransactionsRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.SearchTransactionsResponse'
+            $ref: '#/definitions/internal_web.SearchTransactionsResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/web.ErrorResponse'
+            $ref: '#/definitions/internal_web.ErrorResponse'
       security:
       - BearerAuth: []
       summary: Search transactions
@@ -1361,13 +1376,13 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/web.MessageResponse'
+            $ref: '#/definitions/internal_web.MessageResponse'
       summary: Sign out
       tags:
       - auth
 securityDefinitions:
   BearerAuth:
-    description: 'Provide the value as: Bearer <token>'
+    description: 'Provide the value as: Bearer <key>, with an API key made in Settings'
     in: header
     name: Authorization
     type: apiKey

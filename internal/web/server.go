@@ -3,6 +3,7 @@ package web
 import (
 	"net"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -165,11 +166,64 @@ func (s *Server) rateLimit(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// API key limits. Every key of one account shares one bucket, so making more
+// keys does not raise the limit: 400 requests at once, refilled at one every
+// 150 ms (400 per minute).
+const (
+	apiKeyEvery = 150 * time.Millisecond
+	apiKeyBurst = 400
+)
+
+// Wrong keys are limited per visitor, so nobody can guess keys or make the
+// server look up junk in the database all day: 10 wrong tries, refilled at
+// one every 6 seconds.
+const (
+	badKeyEvery = 6 * time.Second
+	badKeyBurst = 10
+)
+
+// allowAPIKey takes one request from the account's API key budget.
+func (s *Server) allowAPIKey(tgID int64) bool {
+	return s.getLimiterWithRate("apikey:"+strconv.FormatInt(tgID, 10), apiKeyEvery, apiKeyBurst).Allow()
+}
+
+// tooManyBadKeys tells whether this visitor has used up their wrong tries.
+// It does not take a try: only noteBadKey does.
+func (s *Server) tooManyBadKeys(ip string) bool {
+	return s.getLimiterWithRate("badkey:"+ip, badKeyEvery, badKeyBurst).Tokens() < 1
+}
+
+// noteBadKey records one wrong key from this visitor.
+func (s *Server) noteBadKey(ip string) {
+	s.getLimiterWithRate("badkey:"+ip, badKeyEvery, badKeyBurst).Allow()
+}
+
+// sendRateLimited answers 429 and tells the client when to try again.
+func (s *Server) sendRateLimited(w http.ResponseWriter, wait time.Duration) {
+	w.Header().Set("Retry-After", strconv.Itoa(max(1, int(wait.Seconds()))))
+	s.sendJSONError(w, "Too many requests", http.StatusTooManyRequests)
+}
+
+// sessionOnly refuses API keys. It is for account management (API keys,
+// passkeys): a leaked key must not be able to make new keys or change how
+// the account signs in. Use it inside requireAuth.
+func (s *Server) sessionOnly(handler http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if _, bearer := extractBearerToken(r); bearer {
+			s.sendJSONError(w, "This can only be done in the web app, not with an API key", http.StatusForbidden)
+			return
+		}
+		handler(w, r)
+	}
+}
+
 // Middleware to require authentication.
 //
 // Accepts either:
-//   - Authorization: Bearer <token> — long-lived API token (issued out-of-band, see api_tokens table)
-//   - session_id cookie — interactive web session
+//   - Authorization: Bearer <key>: an API key made in Settings (api_tokens table)
+//   - session_id cookie: interactive web session
+//
+// API keys are rate limited, see allowAPIKey and tooManyBadKeys.
 //
 // API-style requests (path under /web/api/, Accept: application/json, or a bearer
 // header was provided) receive a 401 JSON error on failure; browser requests are
@@ -178,9 +232,19 @@ func (s *Server) requireAuth(handler http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		bearer, hasBearer := extractBearerToken(r)
 		if hasBearer {
+			ip := clientIP(r)
+			if s.tooManyBadKeys(ip) {
+				s.sendRateLimited(w, badKeyEvery)
+				return
+			}
 			user, tok, err := s.repositories.Auth.LookupAPIToken(bearer)
 			if err != nil {
+				s.noteBadKey(ip)
 				s.sendJSONError(w, "Invalid or expired token", http.StatusUnauthorized)
+				return
+			}
+			if !s.allowAPIKey(user.TgID) {
+				s.sendRateLimited(w, apiKeyEvery)
 				return
 			}
 			go func(id int64) {

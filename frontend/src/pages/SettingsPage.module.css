@@ -220,3 +220,52 @@
   font-weight: 600;
   text-align: center;
 }
+
+/* API keys card */
+.linkRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.linkRowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.linkRowLabel {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.linkRowValue {
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.newKey {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+}
+.newKeyTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.newKeyActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

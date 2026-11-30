@@ -1,5 +1,7 @@
 import { request, requestBlob } from "./client";
 import type {
+  ApiKeyCreated,
+  ApiKeyInfo,
   AuthMethods,
   BudgetResponse,
   CreateTransactionRequest,
@@ -70,6 +72,10 @@ export const account = {
   passkeyDelete: (credentialId: string) =>
     request<MessageResponse>("/api/passkey/delete", { method: "POST", body: { credentialId } }),
   exportCsv: () => requestBlob("/api/transactions/export"),
+  // API keys for scripts and coding agents. Only a signed-in browser can manage them.
+  apiKeys: () => request<{ keys: ApiKeyInfo[]; max: number }>("/api/keys"),
+  apiKeyCreate: (name: string) => request<ApiKeyCreated>("/api/keys", { method: "POST", body: { name } }),
+  apiKeyRevoke: (id: number) => request<MessageResponse>("/api/keys", { method: "DELETE", body: { id } }),
   // Quick entry (DeepSeek) choice, kept on the server.
   setQuickEntry: (accept: boolean) =>
     request<{ quickEntry: string; policyVersion: string; decidedAt: string }>("/api/ai-consent", { method: "POST", body: { accept } }),

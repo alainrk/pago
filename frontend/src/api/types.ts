@@ -191,6 +191,21 @@ export interface PasskeyInfo {
   otherDomain?: boolean;
 }
 
+export interface ApiKeyInfo {
+  id: number;
+  name: string;
+  // The first characters of the key, to tell keys apart.
+  prefix: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+  expiresAt: string | null;
+}
+
+// The reply to making a key: the only time the key itself is sent.
+export interface ApiKeyCreated extends ApiKeyInfo {
+  key: string;
+}
+
 export interface MessageResponse {
   message: string;
 }

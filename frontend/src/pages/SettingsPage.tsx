@@ -21,6 +21,7 @@ import styles from "./SettingsPage.module.css";
 import { BrandLinks } from "../components/BrandLinks";
 import { Toggle } from "../components/Toggle";
 import { QuickEntryText } from "../components/QuickEntryConsent";
+import { ApiKeysCard } from "./ApiKeysCard";
 
 export function SettingsPage() {
   const user = useUser();
@@ -355,6 +356,7 @@ export function SettingsPage() {
             {recurringCard}
             {quickEntryCard}
             {passkeysCard}
+            <ApiKeysCard />
             <Card radius="lg" gap="12px">
               <CardTitle>Data</CardTitle>
               {dataText}
@@ -400,6 +402,7 @@ export function SettingsPage() {
             <div className={styles.col}>
               {passkeysCard}
               {quickEntryCard}
+              <ApiKeysCard />
               <Card radius="md" gap="14px">
                 <CardTitle>Session</CardTitle>
                 <div className={styles.text}>Signed in on this device. Sessions expire after 30 days.</div>
